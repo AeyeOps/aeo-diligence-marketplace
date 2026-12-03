@@ -76,7 +76,14 @@ def render_dashboard(
             env["DILIGENCE_TARGET"] = targets[0]
         if curation_dir is not None:
             env["DILIGENCE_CURATION_DIR"] = str(curation_dir.expanduser().resolve())
-        browser = shutil.which("chromium") or shutil.which("google-chrome")
+        mac_chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+        browser = (
+            (str(mac_chrome) if mac_chrome.is_file() else None)
+            or shutil.which("google-chrome-stable")
+            or shutil.which("google-chrome")
+            or shutil.which("chromium")
+            or shutil.which("chromium-browser")
+        )
         if browser and "DILIGENCE_CHROMIUM_PATH" not in env:
             env["DILIGENCE_CHROMIUM_PATH"] = browser
         subprocess.run(["npm", "run", "build", "--silent"], cwd=project, check=True, env=env)
