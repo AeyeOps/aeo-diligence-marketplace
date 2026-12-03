@@ -126,7 +126,7 @@ python -m http.server -d ~/data/code-diligence/acme/dashboard
 >
 > Full optional-tool install commands: [Installing the optional analysis tools](#installing-the-optional-analysis-tools) below.
 
-Each dashboard includes a Dashboard return link, a full-report PDF download in the page actions and sidebar, and section PDF downloads. US Letter PDFs share the dashboard's evidence snapshot, place the visual dashboard after the cover, and highlight each source. The overview compares monthly commits with code lines added and removed. Repository, workflow and contributor display names remain target-owned settings. See [PDF reports](skills/aeo-diligence-dashboard/references/pdf-reports.md) for Chromium setup and output details.
+Each dashboard includes a Dashboard return link, a full-report PDF download in the page actions and sidebar, and section PDF downloads. US Letter PDFs share the dashboard's evidence snapshot, place the visual dashboard after the cover, and highlight each source. The overview compares monthly commits with code lines added and removed. Repository, workflow and contributor display names remain target-owned settings. See [PDF reports](skills/aeo-diligence-dashboard/references/pdf-reports.md) for browser setup and output details.
 
 ## Reading the output
 
