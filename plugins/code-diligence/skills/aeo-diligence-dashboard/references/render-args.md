@@ -26,7 +26,7 @@ Entry point: `src/code_diligence/dashboard/render.py`. Invoked as a module:
 2. Run `npm ci --silent` in the template if dependencies are absent.
 3. Copy template source and the warehouse into a temporary project; migrate the warehouse schema and update taxonomy in that copy, prepare `src/data/security.json` and `src/data/activity.json`, and write config with the target list, privacy flag and target-owned display labels.
 4. Build all target routes with `npm run build --silent`.
-5. Render full and section PDFs in an isolated headless Chromium.
+5. Render full and section PDFs in an isolated headless browser.
 6. After successful site and PDF generation, replace the configured output directory with both outputs.
 
 When `diligence.local.md` exists beside the warehouse, the renderer reads its repository, workflow and contributor display labels for that settings file's target. Other targets retain their source names. Monthly activity is derived from collected Git author dates; added and removed lines use the same filename selection as the pinned git-of-theseus/Pygments dependencies. The renderer streams grouped file changes and does not rescan repositories.
@@ -58,4 +58,4 @@ Same, with working-pattern card enabled:
 
 ## Standard PDF output
 
-After the Observable build, `export-pdf.js` renders each target sequentially in headless Chromium. It writes `reports/<target>/report.pdf` and section PDFs before the output directory is replaced. A PDF failure fails the build and retains the previous output. `DILIGENCE_CHROMIUM_PATH` selects the browser executable; otherwise the renderer detects Chromium or Google Chrome on PATH, then uses Playwright's installed browser. See [PDF reports](pdf-reports.md).
+After the Observable build, `export-pdf.js` renders each target sequentially in an isolated headless browser. It writes `reports/<target>/report.pdf` and section PDFs before the output directory is replaced. A PDF failure fails the build and retains the previous output. `DILIGENCE_CHROMIUM_PATH` selects the browser executable; otherwise the renderer detects Google Chrome first (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on macOS, then `google-chrome-stable` / `google-chrome` on PATH) and Chromium second (`chromium` / `chromium-browser` on PATH), then uses Playwright's installed browser. See [PDF reports](pdf-reports.md).
